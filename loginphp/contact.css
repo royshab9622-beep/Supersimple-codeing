@@ -1,0 +1,233 @@
+
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8; /* Light gray background, used for most sections */
+            color: #333;
+        }
+
+        .white-background {
+            background-color: white;
+        }
+
+        .gray-background {
+            background-color: #f8f8f8;
+        }
+        
+        /* General Content Block Layout */
+        .content-block, .content-block-marketing, .expertise-content-container {
+            padding: 60px 0;
+        }
+
+        .block-content-container, .expertise-content-container, .content-block-marketing {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .image-column, .image-column-marketing {
+            flex: 1;
+            max-width: 50%;
+        }
+
+        .image-column img, .image-column-marketing img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .text-column, .text-column-marketing, .expertise-column {
+            flex: 1;
+            max-width: 50%;
+        }
+
+        .text-column h2, .text-column-marketing h2, .expertise-column h2 {
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .text-column p, .text-column-marketing p, .agency-description p {
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* --- 1. HEADER/NAVBAR STYLES --- */
+        .main-header {
+            background-color: #3b3a3b; 
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; font-size: 1.5em; font-weight: bold; }
+        .main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; }
+        .main-nav li { margin-left: 25px; }
+        .main-nav a { color: white; text-decoration: none; font-size: 1em; padding: 5px 0; transition: color 0.3s; }
+        .main-nav a.active { color: #81c784; } 
+        .main-nav a.contact-btn { color: #81c784; }
+
+        /* --- HERO BANNER STYLES (About us) --- */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-banner::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* PLACEHOLDER: Use your specific banner image */
+            background-image: url('path/to/about-us-banner-image.jpg'); 
+            background-size: cover; background-position: center 30%; 
+            z-index: 1;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.55); /* Dark overlay */
+            z-index: 2;
+        }
+        .banner-content {
+            position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 0 40px; color: white;
+        }
+        .banner-content h1 { font-size: 3.5em; font-weight: 600; margin: 0; }
+        
+        /* --- BANNER STYLES (DEVELOPMENT, DESIGN, MARKETING) --- */
+        .web-dev-banner, .web-design-banner, .marketing-banner {
+            background-color: #1a237e; /* Deep blue color */
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 20px;
+            margin-bottom: 40px; 
+        }
+        .web-dev-banner h1, .web-design-banner h1, .marketing-banner h1 {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        /* --- INTRO SECTION --- */
+        .intro-section { max-width: 1200px; margin: 0 auto; padding: 50px 20px 0; }
+        .text-center { text-align: center; }
+        .text-center h2 { font-size: 2.2em; font-weight: 500; margin-bottom: 5px; }
+        .subtitle { font-size: 1em; color: #666; margin-bottom: 40px; }
+        .description-text { padding: 40px 0; max-width: 900px; margin: 0 auto; text-align: center; color: #333; }
+
+        /* --- PLATFORMS SECTION --- */
+        .platforms-section { padding: 60px 20px 80px; }
+        .platforms-container { max-width: 1100px; margin: 0 auto; text-align: center; }
+        .platforms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 40px; }
+        .platform-icon { width: 100px; height: 100px; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; }
+        .platform-icon img { max-width: 100%; height: auto; }
+        .platform-title { font-size: 1.1em; font-weight: bold; margin-bottom: 10px; letter-spacing: 1px; }
+        .platform-shopify { color: #4CAF50; } 
+        .platform-wordpress { color: #0073AA; } 
+        .platform-magento { color: #FF6600; } 
+        .platform-text { font-size: 0.95em; color: #666; line-height: 1.5; }
+
+        /* --- EXPERTISE (WEB DESIGN COLUMNS) --- */
+        .areas-of-expertise ul { list-style: none; padding: 0; margin: 0; }
+        .areas-of-expertise li { font-size: 1em; line-height: 1.6; margin-bottom: 8px; color: #555; position: relative; padding-left: 20px; }
+        .areas-of-expertise li::before { content: "•"; color: #555; font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; position: absolute; left: 0; }
+
+        /* --- TOOL CAROUSELS --- */
+        .tools-section, .digital-tools-section { padding: 60px 20px 40px; text-align: center; }
+        .tool-carousel { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; padding: 20px 0; position: relative; }
+        .tool-item { width: 150px; height: 150px; display: flex; justify-content: center; align-items: center; }
+        .tool-item img { max-width: 100%; height: auto; }
+        .carousel-indicators { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .dot { display: block; width: 8px; height: 8px; border-radius: 50%; background-color: #ccc; }
+        .dot.active { background-color: #333; }
+
+        /* --- CONTACT FORM SECTION --- */
+        .contact-form-section { padding: 40px 20px; display: flex; justify-content: center; align-items: flex-start;justify-content: center }
+        .form-container { max-width: 600px; width: 100%; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); border-radius: 8px; overflow: hidden; margin-right: 40px; }
+        /* .gradient-form { background: linear-gradient(to bottom, #4da6ff, #00c7b7);  } */
+        .form-group { margin-bottom: 20px; color: white; }
+        .form-group label { display: block; font-size: 1em; font-weight: bold; margin-bottom: 5px; }
+        .form-group label.required::after { content: " *"; color: red; font-weight: normal; }
+        .name-group .name-fields { display: flex; gap: 20px; }
+        .name-group .name-field-wrap { flex: 1; }
+        .name-group .sub-label { display: block; font-size: 0.8em; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
+        .gradient-form input[type="text"], .gradient-form input[type="email"], .gradient-form textarea {
+            width: 100%;  border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1em; color: #333;
+        }
+        .submit-area { background-color: #00ff40; padding: 20px 30px; margin: 0 -30px -30px; text-align: center; }
+        .submit-button {
+            background-color: #ff3366; color: white; border: none; padding: 12px 30px; border-radius: 25px; 
+            font-size: 1.1em; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- 3. FOOTER STYLES --- */
+        .site-footer { background-color: #3d3b3b; color: #fff; padding: 40px 20px 0; line-height: 1.6; }
+        .footer-container { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding-bottom: 30px; }
+        .footer-section { width: 30%; padding: 0 15px; }
+        .site-footer h3 { color: #a0c4ff; font-size: 1.2em; margin-bottom: 20px; font-weight: bold; }
+        .site-footer ul { list-style: none; padding: 0; margin: 0; }
+        .quick-links a { color: #fff; text-decoration: none; display: block; padding: 5px 0; font-weight: bold; }
+        .about-us p { color: #ccc; }
+        .contact li { display: flex; align-items: flex-start; margin-bottom: 15px; color: #fff; }
+        .contact .icon { margin-right: 10px; font-size: 1.1em; }
+        .social-links { display: flex; gap: 10px; margin-top: 20px; }
+        .social-icon { display: inline-block; width: 35px; height: 35px; border-radius: 50%; }
+        .social-icon.facebook { background-color: #4267B2; }
+        .social-icon.instagram { background-color: #C13584; }
+        .social-icon.twitter { background-color: #1DA1F2; }
+        .social-icon.youtube { background-color: #FF0000; }
+        .footer-bottom { text-align: center; padding: 15px 0; font-size: 0.85em; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #ccc; }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 992px) {
+            .block-content-container, .content-block-marketing, .expertise-content-container { flex-direction: column; }
+            .image-column, .text-column, .image-column-marketing, .text-column-marketing, .expertise-column { max-width: 100%; padding-left: 0; }
+            .platforms-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-container { flex-direction: column; }
+            .footer-section { width: 100%; margin-bottom: 30px; padding: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .platforms-grid { grid-template-columns: 1fr; }
+            .name-group .name-fields { flex-direction: column; gap: 15px; }
+        }
+        
+/* .gradient-form {
+    background: linear-gradient(to bottom, #4da6ff, #00c7b7, #630012);
+    
+}  */
+/* 
+ <form action="https://api.web3forms.com/submit" method="post" class="gradient-form">
+     <from class="contact-form-section gray-background",action="https://tirvedi21032000@gmail.co/your@email.com"> 
+            <div class="form-container">
+                <form action="https://api.web3forms.com/submit" method="post" class="gradient-form"> */
+
+
+
+
+                /* <form action="https://api.web3forms.com/submit" method="POST",class="contact-form-section gray-background">
+       <from class="contact-form-section gray-background",action="https://formsubmit.co/your@email.com"> -->
+            <div class="form-container">
+                <form action="/submit-form" method="POST" class="gradient-form">
+                    <div class="form-group name-group">
+                        <label for="first-name"name='email' class="required">Name</label>
+                        <div class="name-fields">
+                            <div class="name-field-wrap">
+                                 <input type="hidden" name="access_key" value="8b099431-ce56-48f4-a521-ff2743c9556a"> */
+                                /* <input type="text" id="first-name",name="first-name", name="first_name" placeholder="Enter first name" required> */

@@ -1,0 +1,248 @@
+/* Basic reset and body styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; /* Remove default body margin */
+    padding: 0;
+    background-color: #ffffff; /* Default background for the rest of the page content */
+    background-image: url("./girls\ and\ boy.png");
+}
+
+/* --- HEADER/NAVBAR STYLES --- */
+.main-header {
+    background-color: #3b3a3b; /* Dark gray background */
+    color: white;
+    padding: 15px 0;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.logo-icon {
+    font-size: 1.2em;
+    margin-right: 5px;
+    /* Placeholder for the logo icon/SVG */
+}
+
+.logo-text {
+    font-size: 0.9em;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 25px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+/* Styling for the active link ("About us" in the image) */
+.main-nav a.active {
+    color: #81c784; /* Light green/subtle active color */
+    /* Optional: border-bottom: 2px solid #81c784; */
+}
+
+.main-nav a:hover {
+    color: #ccc;
+}
+
+/* --- ABOUT US HERO BANNER STYLES --- */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Adjust height as needed */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Background Image and Overlay */
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Replace 'path/to/background-image.jpg' with the actual image path */
+    background-image: url('path/to/background-image.jpg'); 
+    background-size: cover;
+    background-position: center 30%; /* Adjust to keep people visible */
+    z-index: 1;
+}
+
+/* Dark Overlay to make text readable */
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55); /* Darken the image */
+    z-index: 2;
+}
+
+/* Content (Text) Positioning */
+.banner-content {
+    position: relative;
+    z-index: 3; /* Ensure content is above the image and overlay */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    color: white;
+}
+
+.banner-content h1 {
+    font-size: 3.5em;
+    font-weight: 600;
+    margin: 0;
+}
+/* Base styling for the footer */
+.site-footer {
+    background-color: #3d3b3b; /* Dark gray background color from the image */
+    color: #fff; /* White text color */
+    padding: 40px 20px 0; /* Top padding and side padding */
+    font-family: Arial, sans-serif; 
+    line-height: 1.6;
+}
+
+/* Container to hold the three main columns */
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    max-width: 1200px; 
+    margin: 0 auto; /* Center the container */
+    padding-bottom: 30px;
+}
+
+/* Styling for each column/section */
+.footer-section {
+    width: 30%; 
+    padding: 0 15px;
+}
+
+/* Headings (Quick Links, About us, Contact) */
+.site-footer h3 {
+    color: #a0c4ff; /* Light blue color for headings from the image */
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Unordered lists */
+.site-footer ul {
+    list-style: none; /* Remove default bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+/* Links in the Quick Links section */
+.quick-links a {
+    color: #fff; /* White link color */
+    text-decoration: none; /* Remove underline */
+    display: block;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.quick-links a:hover {
+    color: #a0c4ff; /* Highlight on hover */
+}
+
+/* Styling for the About Us paragraph */
+.about-us p {
+    color: #ccc; 
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Contact section details (making icons/text align) */
+.contact li {
+    display: flex; /* Align icon and text horizontally */
+    align-items: flex-start;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.contact .icon {
+    margin-right: 10px;
+    font-size: 1.1em;
+    /* Emojis serve as placeholders for icons */
+}
+
+/* Social Links styling (circles) */
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%; /* Make them circular */
+    transition: background-color 0.3s;
+    /* For production, these would likely contain background images or icons */
+}
+
+/* Specific background colors for the social icons */
+.social-icon.facebook { background-color: #4267B2; }
+.social-icon.instagram { background-color: #C13584; }
+.social-icon.twitter { background-color: #1DA1F2; }
+.social-icon.youtube { background-color: #FF0000; }
+
+.social-icon:hover {
+    opacity: 0.8;
+}
+
+/* Footer bottom for the copyright/powered by text */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.85em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator line */
+    color: #ccc;
+    background-color: #3d3b3b; /* Ensure background consistency */
+}
+
+/* Media query for responsiveness (e.g., stacking columns on smaller screens) */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stack sections vertically */
+    }
+
+    .footer-section {
+        width: 100%; /* Full width when stacked */
+        margin-bottom: 30px;
+        padding: 0;
+    }
+
+    .footer-section:last-child {
+        margin-bottom: 0;
+    }
+}

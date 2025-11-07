@@ -1,0 +1,516 @@
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEING - Technologies Overview</title>
+
+    <style>
+        /* Import a clean, modern font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+        /* CSS Variables for theme colors */
+        :root {
+            --header-bg: #333333;
+            --footer-bg: #444444; /* Slightly lighter dark tone for the footer */
+            --primary-text: #1a1a1a;
+            --secondary-text: #666666;
+            --white-text: #ffffff;
+            --light-text: #cccccc;
+            --accent-color: #7CFC00; /* Light green accent */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: var(--primary-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Utility Class for Content Centering */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- 1. Header Styles --- */
+        .header-nav {
+            background-color: var(--header-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            color: white;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation Links */
+        .main-nav {
+            display: none;
+            gap: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .main-nav {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            padding: 1.5rem 1rem;
+            color: var(--light-text);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        /* --- 2. Main Content and Typography --- */
+        .technology-section {
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary-text);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-text);
+            line-height: 1.2;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-paragraph {
+            font-size: 1.125rem;
+            color: #4b5563;
+            max-width: 56rem;
+            margin: 0 auto 4rem auto;
+            line-height: 1.75;
+        }
+
+        /* --- 3. Technology Cards Grid --- */
+        .tech-cards-grid {
+            display: grid;
+            gap: 4rem; /* Vertical spacing for mobile */
+            padding-bottom: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .tech-cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                column-gap: 3rem;
+                gap: 0;
+            }
+        }
+
+        .tech-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+
+        .tech-logo-svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .tech-description {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--secondary-text);
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        /* Icon Color Overrides - Set in the SVG itself where possible, but use classes for general color changes */
+        /* PHP */
+        /* .php-logo path { fill: #777AB; } */
+        /* Laravel */
+        .laravel-logo path { fill: #FF2D20; }
+        /* CodeIgniter - Flame */
+        .codeigniter-logo path { fill: #F05340; }
+        /* Node.js */
+        .nodejs-logo path { fill: #8CC84B; }
+        /* Angular.js - A */
+        .angularjs-logo path { fill: #DD0031; }
+        /* Java */
+        .java-logo path { fill: #E76F00; }
+
+        /* --- 4. Footer Styles --- */
+        .footer {
+            background-color: var(--footer-bg);
+            color: var(--light-text);
+            padding: 4rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+            text-align: left;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 2fr 1fr; /* Quick Links, About Us, Contact */
+                gap: 4rem;
+            }
+        }
+
+        .footer h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-link-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-link-list a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-link-list a:hover {
+            color: var(--accent-color);
+        }
+
+        .about-us-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+            fill: var(--light-text);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #555;
+            transition: background-color 0.2s;
+        }
+
+        .social-icon-link:hover {
+            background-color: var(--accent-color);
+        }
+
+        .social-svg {
+            width: 1rem;
+            height: 1rem;
+            fill: var(--white-text);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header-nav">
+        <div class="container header-content">
+            <!-- Logo Area -->
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Simple globe/web icon -->
+                    <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9h-3m-6 0H3m6 0a9 9 0 009 9"></path>
+                </svg>
+                <span class="logo-text">CODEING</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="main-nav">
+                <a href="/home.html" class="nav-link">Home</a>
+                <a href="Technology.html" class="nav-link active">Technology</a>
+                <a href="SERVICE.HTML" class="nav-link">Services</a>
+                <a href="ABOUTS.HTML" class="nav-link">About us</a>
+                <a href="contact.html" class="nav-link">Contact us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Technologies Content Section 1 (PHP, Laravel, CodeIgniter) -->
+    <section class="technology-section">
+        <div class="container">
+            <!-- Headline -->
+            <h2 class="section-tag">WEBSITE DEVELOPMENT MASTERY</h2>
+            <h1 class="main-heading">Cutting-Edge Technologies That We Bank-On</h1>
+
+            <!-- Intro Paragraph -->
+            <p class="intro-paragraph">
+                The one question that we get asked the most is – which technology will bring maximum value to your business? Here are a few cutting edge technologies that
+                we swear-by and our experts rely on to provide the best website development services
+            </p>
+
+            <!-- Technology Cards Grid 1 -->
+            <div class="tech-cards-grid">
+
+                <!-- PHP Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg php-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <rect fill="#7A86B8" width="512" height="512" rx="64" ry="64"/>
+                        <path fill="#FFFFFF" d="M125.7 308.2c-.3-40.8 17.6-67.7 54.3-67.7 20.3 0 32.5 7.6 42.1 23.4l-31.5 19.4c-4.4-9.3-10.7-14.4-23.7-14.4-17.5 0-25.7 13.1-25.7 30.6 0 16.5 7.6 30.7 26.6 30.7 13.9 0 21.6-4.5 27.6-13.6l30.9 19.8c-10.6 15.6-26.6 24.8-57.1 24.8-40.8 0-61.9-29.2-61.9-63zM286.3 322.2c0 36.8-21.6 63.8-57.1 63.8-31.4 0-48.4-18.1-57-36.8l28.6-18.4c8 12.3 17.5 19.4 30.7 19.4 16.5 0 25.7-11.2 25.7-27.6 0-14.7-9-27.1-29.5-27.1h-4.4v-40.4h4.4c21.8 0 31.7-12.7 31.7-28.7 0-16.5-10.5-26.6-26.6-26.6-13.3 0-22.3 7.6-28.7 19.8l-29.4-18.8c9.6-17.6 25.6-29.5 59-29.5 35.8 0 54.2 28 54.2 60.5v120.2z"/>
+                    </svg>
+                    <h3 class="tech-name">PHP</h3>
+                    <p class="tech-description">
+                        As the best website development company with a team of experienced developers, we have gained
+                        proficiency at utilizing the excellent features of PHP to our advantage. We use PHP to make server side
+                        scripting tasks easier and easily distinguishable. From simple blog sites to large e-comm platforms,
+                        we make use of the multifaceted features of PHP to build versatile and robust websites.
+                    </p>
+                </div>
+
+                <!-- LARAVEL Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg laravel-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#FF2D20" d="M410.6 112.9c-29.6-15.6-64.6-24.9-101.4-24.9-57.6 0-111.4 20.2-154.2 55.4-42.8 35.2-68.5 83.1-68.5 133.7 0 50.6 25.7 98.5 68.5 133.7 42.8 35.2 96.6 55.4 154.2 55.4 36.8 0 71.8-9.3 101.4-24.9l-.1-100.8c-29.6 15.6-64.6 24.9-101.4 24.9-35.8 0-69.4-8.8-97.9-24.9-28.4-16.2-47.5-39.7-54.3-64.3h304.3V112.9zM256 128.8c42.8 0 82.2 16.5 112.7 44.9-30.5 28.4-70.1 44.9-112.7 44.9-42.6 0-82.2-16.5-112.7-44.9 30.5-28.4 69.9-44.9 112.7-44.9z"/>
+                    </svg>
+                    <h3 class="tech-name">LARAVEL</h3>
+                    <p class="tech-description">
+                        Our proficient website developers use the advanced security features of Laravel framework
+                        to make websites more secure from hackers and cyber criminals. Since it is quick and simple to
+                        use, we use Laravel to save on the development time, thereby reducing the overall cost for the
+                        client and quick TAT. Additionally, Laravel supports caching, which helps us to develop fast
+                        websites giving a smooth user experience.
+                    </p>
+                </div>
+
+                <!-- CODEIGNITER Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg codeigniter-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#F05340" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm-11.4 380.2c-29.5-7.4-53.7-27.3-67.9-56.8 17.6-17.6 35.2-35.2 52.8-52.8 5.7 5.7 11.4 11.4 17.1 17.1 22.8 22.8 57 32 94.8 28.5-47.2 46.4-111.6 63.3-158.8 63.3zm210.4-124.7c-17.6 17.6-35.2 35.2-52.8 52.8 14.1 29.5 38.3 49.4 67.9 56.8 47.2-1.2 111.6-18.1 158.8-63.3-22.8-22.8-57-32-94.8-28.5zM256 42.4c-47.2 1.2-111.6 18.1-158.8 63.3 29.5 7.4 53.7 27.3 67.9 56.8-17.6 17.6-35.2 35.2-52.8 52.8-5.7-5.7-11.4-11.4-17.1-17.1-22.8-22.8-57-32-94.8-28.5 47.2-46.4 111.6-63.3 158.8-63.3z"/>
+                    </svg>
+                    <h3 class="tech-name">CODEIGNITER</h3>
+                    <p class="tech-description">
+                        TIS takes pride in its quick delivery time, which has been made easy because of the rapid
+                        development time of CodeIgniter. CodeIgniter makes web development easy and fast for our
+                        developers, which aids quick deployment of the websites by our team. Furthermore, we use the
+                        vast libraries offered by CodeIgniter to our advantage, saving time and effort while building
+                        websites.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technology Cards Grid 2 (Node.js, Angular.js, Java) -->
+            <div class="tech-cards-grid">
+
+                <!-- NODE.JS Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg nodejs-logo" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#8CC84B" d="M110.1 368.1l-24.3 68.4-18.6-6.6 24.3-68.4zm164.8-154.3L153.2 429.2 128.8 359l-111.4 44.5L0 357.5 137.9 0l242.4 145.4 115.7-44.5 10.7 28.9-103.5 39.8-37.5 106.9 14.7 6.6 37.5-106.9 103.5-39.8 10.7 28.9-115.7 44.5L137.9 0l-37.5 106.9 14.7 6.6 37.5-106.9L153.2 429.2l-24.3 68.4 18.6 6.6 24.3-68.4 103.5-39.8 10.7 28.9-115.7 44.5z"/>
+                    </svg>
+                    <h3 class="tech-name">NODE.JS</h3>
+                    <p class="tech-description">
+                        Our team of highly skilled and competitive website developers craft websites that are quick, high
+                        performing and scalable. This is made possible by the lightweight runtime and event-driven I/O model
+                        of Node.js. The fact that Node.js is powered by the Google V8 engine makes it the no.1 choice of
+                        website developers, aiming to develop websites that are secure and efficient.
+                    </p>
+                </div>
+
+                <!-- ANGULAR.JS Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg angularjs-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#DD0031" d="M256 0L0 76.8v358.4L256 512l256-76.8V76.8L256 0zm192 410.2L256 464 64 410.2V101.8L256 48l192 53.8v308.4z"/>
+                        <path fill="#C3002F" d="M256 48L64 101.8v308.4L256 464zM256 464V48L64 101.8z"/>
+                        <path fill="#FFFFFF" d="M256 163.2L128 352h256L256 163.2zm0 133.5l42.7 68.3H213.3z"/>
+                    </svg>
+                    <h3 class="tech-name">ANGULAR.JS</h3>
+                    <p class="tech-description">
+                        While Angular.js stands out as the premier framework for website development, we love it for
+                        how it elevates the whole development process. Our expert web developers understand the real
+                        world applications of Angular.js effectively using its advantages to make even the most complex
+                        and time-consuming development process quick and easy. It helps us in streamlining the
+                        development process and crafting dynamic, single-page applications.
+                    </p>
+                </div>
+
+                <!-- JAVA Card -->
+                <div class="tech-card">
+                    <svg class="tech-logo-svg java-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#E76F00" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 114.6c-46.3 0-83.9 37.6-83.9 83.9s37.6 83.9 83.9 83.9 83.9-37.6 83.9-83.9-37.6-83.9-83.9-83.9zm-41.9 220.6c-11.4 0-20.6 9.2-20.6 20.6s9.2 20.6 20.6 20.6h83.9c11.4 0 20.6-9.2 20.6-20.6s-9.2-20.6-20.6-20.6h-83.9z"/>
+                        <path fill="#FFFFFF" d="M256 128.5c-46.3 0-83.9 37.6-83.9 83.9s37.6 83.9 83.9 83.9 83.9-37.6 83.9-83.9-37.6-83.9-83.9-83.9zm41.9 220.6c11.4 0 20.6 9.2 20.6 20.6s-9.2 20.6-20.6 20.6h-83.9c-11.4 0-20.6-9.2-20.6-20.6s9.2-20.6 20.6-20.6h83.9z"/>
+                    </svg>
+                    <h3 class="tech-name">JAVA</h3>
+                    <p class="tech-description">
+                        As the top Java Development agency, we craft robust products in the form of excellent websites
+                        leveraging the latest Java technologies to maximize business growth. Our competent and
+                        certified Java full stack developers are adept at creating end-to-end robust, secure, reliable, and
+                        scalable websites to create immense value for our clients. Additionally, our Java website
+                        development services are cost-effective and customisable as per your business requirements.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+
+            <!-- Column 1: Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-link-list">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="Technology.html">Technology</a></li>
+                    <li><a href="SERVICE.HTML">Services</a></li>
+                    <li><a href="ABOUTS.HTML">About us</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: About us -->
+            <div class="footer-column">
+                <h3>About us</h3>
+                <p class="about-us-text">
+                    Welcome to Webexcellence, where creativity meets technology. We are a
+                    passionate team of web developers, designers, and digital strategists
+                    dedicated to building powerful digital experiences that drive results.
+                </p>
+                <div class="social-icons">
+                    <!-- Facebook Icon -->
+                    <a href="#" class="social-icon-link">
+                        <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 12h3v3h-3v7h-3v-7h-2v-3h2v-2c0-2.2 1.8-4 4-4h3v3h-3c-0.552 0-1 0.448-1 1v2h4l-1 3h-3v7h-3v-7h-3v-3h3v-2c0-2.2 1.8-4 4-4h3v3h-3c-0.552 0-1 0.448-1 1v2h4l-1 3h-3v7h-3v-7h-2v-3h2v-2z"/>
+                        </svg>
+                    </a>
+                    <!-- Instagram Icon -->
+                    <a href="#" class="social-icon-link">
+                        <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2c-2.716 0-3.056 0.012-4.12 0.06c-1.064 0.048-1.773 0.213-2.41 0.463-0.638 0.25-1.18 0.612-1.72 1.152-0.54 0.54-0.902 1.082-1.152 1.72-0.25 0.637-0.415 1.346-0.463 2.41-0.048 1.064-0.06 1.404-0.06 4.12s0.012 3.056 0.06 4.12c0.048 1.064 0.213 1.773 0.463 2.41 0.25 0.638 0.612 1.18 1.152 1.72 0.54 0.54 1.082 0.902 1.72 1.152 0.637 0.25 1.346 0.415 2.41 0.463 1.064 0.048 1.404 0.06 4.12 0.06s3.056-0.012 4.12-0.06c1.064-0.048 1.773-0.213 2.41-0.463 0.638-0.25 1.18-0.612 1.72-1.152 0.54-0.54 0.902-1.082 1.152-1.72 0.25-0.637 0.415-1.346 0.463-2.41 0.048-1.064 0.06-1.404 0.06-4.12s-0.012-3.056-0.06-4.12c-0.048-1.064-0.213-1.773-0.463-2.41-0.25-0.638-0.612-1.18-1.152-1.72-0.54-0.54-1.082-0.902-1.72-1.152-0.637-0.25-1.346-0.415-2.41-0.463-1.064-0.048-1.404-0.06-4.12-0.06zM12 4.65c2.455 0 2.768 0.01 3.738 0.055 0.82 0.036 1.328 0.17 1.624 0.285 0.355 0.138 0.603 0.317 0.852 0.566s0.428 0.497 0.566 0.852c0.115 0.296 0.249 0.804 0.285 1.624 0.045 0.97 0.055 1.283 0.055 3.738s-0.01 2.768-0.055 3.738c-0.036 0.82-0.17 1.328-0.285 1.624-0.138 0.355-0.317 0.603-0.566 0.852s-0.497 0.428-0.852 0.566c-0.296 0.115-0.804 0.249-1.624 0.285-0.97 0.045-1.283 0.055-3.738 0.055s-2.768-0.01-3.738-0.055c-0.82-0.036-1.328-0.17-1.624-0.285-0.355-0.138-0.603-0.317-0.852-0.566s-0.428-0.497-0.566-0.852c-0.115-0.296-0.249-0.804-0.285-1.624-0.045-0.97-0.055-1.283-0.055-3.738s0.01-2.768 0.055-3.738c0.036-0.82 0.17-1.328 0.285-1.624 0.138-0.355 0.317-0.603 0.566-0.852s0.497-0.428 0.852-0.566c0.296-0.115 0.804-0.249 1.624-0.285 0.97-0.045 1.283-0.055 3.738-0.055zM12 7.55c-2.455 0-4.45 2-4.45 4.45s2 4.45 4.45 4.45 4.45-2 4.45-4.45-2-4.45-4.45-4.45zM12 14.65c-1.464 0-2.65-1.186-2.65-2.65s1.186-2.65 2.65-2.65 2.65 1.186 2.65 2.65-1.186 2.65-2.65 2.65zM17.5 7.8c-0.395 0-0.71-0.315-0.71-0.71s0.315-0.71 0.71-0.71 0.71 0.315 0.71 0.71-0.315 0.71-0.71 0.71z"/>
+                        </svg>
+                    </a>
+                    <!-- Twitter Icon -->
+                    <a href="#" class="social-icon-link">
+                        <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 4.557c-0.88 0.392-1.832 0.655-2.828 0.772 1.012-0.61 1.794-1.574 2.16-2.72-0.95 0.568-2.002 0.98-3.13 1.202-0.898-0.957-2.185-1.55-3.606-1.55-2.744 0-4.978 2.234-4.978 4.978 0 0.392 0.046 0.774 0.136 1.144-4.132-0.207-7.796-2.186-10.25-5.187-0.428 0.732-0.675 1.58-0.675 2.484 0 1.722 0.876 3.243 2.208 4.13-0.814-0.025-1.58-0.25-2.246-0.618 0 0.022 0 0.042 0 0.068 0 2.404 1.71 4.412 3.97 4.87-0.416 0.113-0.852 0.174-1.298 0.174-0.32 0-0.63-0.03-0.932-0.088 0.63 1.96 2.464 3.39 4.636 3.43-1.696 1.33-3.832 2.122-6.174 2.122-0.402 0-0.796-0.024-1.184-0.07 2.196 1.406 4.794 2.228 7.586 2.228 9.102 0 14.076-7.534 14.076-14.076 0-0.214-0.006-0.426-0.014-0.637 0.966-0.696 1.802-1.562 2.46-2.55z"/>
+                        </svg>
+                    </a>
+                    <!-- YouTube Icon -->
+                    <a href="#" class="social-icon-link">
+                        <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0c-6.626 0-12 5.374-12 12s5.374 12 12 12 12-5.374 12-12-5.374-12-12-12zm6.33 15.636c-0.22 0.82-0.9 1.488-1.72 1.708-1.552 0.416-3.882 0.5-5.61 0.5-1.73 0-4.06-0.084-5.61-0.5-0.82-0.22-1.5-0.888-1.72-1.708-0.416-1.552-0.5-3.882-0.5-5.61s0.084-4.06 0.5-5.61c0.22-0.82 0.9-1.488 1.72-1.708 1.552-0.416 3.882-0.5 5.61-0.5 1.73 0 4.06 0.084 5.61 0.5 0.82 0.22 1.5 0.888 1.72 1.708 0.416 1.552 0.5 3.882 0.5 5.61s-0.084 4.06-0.5 5.61zm-7.33-6.636l4.28 2.44-4.28 2.44v-4.88z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 3: Contact -->
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2c-4.418 0-8 3.582-8 8 0 4.418 8 12 8 12s8-7.582 8-12c0-4.418-3.582-8-8-8zm0 11.5c-1.933 0-3.5-1.567-3.5-3.5s1.567-3.5 3.5-3.5 3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5z"/>
+                        </svg>
+                      palwal kalsih nagar
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.003c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 18c4.411 0 8-3.589 8-8s-3.589-8-8-8-8 3.589-8 8 3.589 8 8 8zm4.5-9c0-0.276-0.224-0.5-0.5-0.5h-1c-0.276 0-0.5 0.224-0.5 0.5v1c0 0.276 0.224 0.5 0.5 0.5h1c0.276 0 0.5-0.224 0.5-0.5v-1zm-9 0c0-0.276-0.224-0.5-0.5-0.5h-1c-0.276 0-0.5 0.224-0.5 0.5v1c0 0.276 0.224 0.5 0.5 0.5h1c0.276 0 0.5-0.224 0.5-0.5v-1z"/>
+                        </svg>
+                      7082087576
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 6c0-1.104-0.896-2-2-2h-16c-1.104 0-2 0.896-2 2v12c0 1.104 0.896 2 2 2h16c1.104 0 2-0.896 2-2v-12zm-16.514 1.5l-2.986 2.016v-2.016c0-0.276 0.224-0.5 0.5-0.5h2.486zm16.514 0c0-0.276-0.224-0.5-0.5-0.5h-2.486l2.986 2.016v-2.016zm-17.771 2.219l8.771 5.781 8.771-5.781 1.229-0.812v6.594h-20v-6.594l1.229 0.812z"/>
+                        </svg>
+                        tirvedi21032000@gmail.com
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,857 @@
+/* ----------------------------------- */
+/* --- 0. CSS Variables (The Theme) --- */
+/* ----------------------------------- */
+:root {
+    /* Primary Colors */
+    --accent-color: #4CAF50;          /* Primary action color (Green) */
+    --yellow-accent: #FFEB3B;         /* Card hover/stat bar color */
+    
+    /* Text & Border Colors */
+    --text-color-light: #ffffff;      /* Text color for dark backgrounds */
+    --text-dark: #212121;             /* General dark text */
+    --text-gray: #616161;             /* General gray paragraph text */
+    --subtitle-color: #bdbdbd;        /* Lighter color for hero subtitle */
+    --light-border: #e0e0e0;          /* Light gray border for features/cards */
+    --label-text: #424242; 
+
+    /* Backgrounds & Sections */
+    --primary-bg-light: #f9f9f9;      /* Light background color (matches body) */
+    --white-bg: #ffffff;
+    --header-bg: #212121;             /* Dark background for header/footer */
+    --stats-bg: #FFC107;              /* Stats Bar background (Amber) */
+    
+    /* Portfolio Gradient/Colors */
+    --p-blue-start: #3f51b5;          /* Project detail background start (Indigo) */
+    --p-blue-end: #00bcd4;            /* Project detail background end (Cyan) */
+    
+    /* Contact Form Colors */
+    --c-start: #3f51b5;               
+    --c-end: #00bcd4;                 
+    --c-button: #e91e63;              /* Submit button color (Pink) */
+    --c-input-bg: rgba(255, 255, 255, 0.9); 
+
+    /* Footer Colors */
+    --footer-text: #bdbdbd;           
+    --footer-heading: #ffffff;        
+}
+
+
+/* ----------------------------- */
+/* --- 1. Base & Utility CSS --- */
+/* ----------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    background-color: var(--primary-bg-light); 
+    color: var(--text-dark);
+    padding-top: 80px; /* Space for fixed header */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+/* Content Wrapper to center main content */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 60px auto; 
+    padding: 0 20px;
+}
+
+.small-title {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---------------------------- */
+/* --- 2. Header & Nav CSS --- */
+/* ---------------------------- */
+.site-header {
+    background-color: var(--header-bg);
+    color: var(--text-color-light);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%; 
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-size: 1.4em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 1.2em;
+    margin-right: 5px;
+    color: var(--accent-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: var(--text-color-light);
+    font-size: 0.95em;
+    padding: 5px 0;
+    transition: color 0.2s, border-bottom 0.2s;
+}
+
+.main-nav a.active {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color); 
+}
+
+.main-nav a:hover {
+    color: var(--yellow-accent);
+}
+
+/* ----------------------------- */
+/* --- 3. Hero Section Styling --- */
+/* ----------------------------- */
+#hero {
+    height: 90vh;
+    min-height: 600px;
+    background: #000 url('placeholder-hero-background.jpg') center/cover no-repeat; /* Placeholder background */
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    color: var(--text-color-light);
+    position: relative;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Dark overlay for text readability */
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 20px;
+    z-index: 2; 
+}
+
+.subtitle {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--subtitle-color);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-size: 3.8em; 
+    font-weight: 900;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tagline {
+    font-size: 1.1em;
+    font-weight: 400;
+    opacity: 0.9;
+    color: var(--subtitle-color);
+}
+
+/* ------------------------------------- */
+/* --- 3.1 Hero Slider Specific CSS --- */
+/* ------------------------------------- */
+.slideshow-container {
+    max-width: 500px;
+    position: relative;
+    margin: 0 auto 30px auto;
+} 
+.slideshow-container img {
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.mySlides {display: none;}
+
+.dot {
+    height: 10px; 
+    width: 10px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.6s ease;
+}
+.dot.active, .dot:hover {
+    background-color: var(--accent-color); 
+}
+.text {
+    color: #f2f2f2;
+    font-size: 15px;
+    padding: 8px 12px;
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+.numbertext {
+    color: #f2f2f2;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+@keyframes fade {
+    from {opacity: .4} 
+    to {opacity: 1}
+}
+
+
+/* -------------------------------- */
+/* --- 4. Feature Section Styling --- */
+/* -------------------------------- */
+.feature-block {
+    display: flex;
+    align-items: center; 
+    gap: 60px; 
+    margin-bottom: 60px;
+    background-color: var(--white-bg); 
+    padding: 40px; 
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.feature-image-container {
+    flex: 1; 
+    max-width: 50%; 
+    overflow: hidden;
+}
+
+.feature-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    transition: transform 0.5s ease;
+}
+
+.feature-image:hover {
+    transform: scale(1.05);
+}
+
+.feature-text-content {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.feature-text-content h2 {
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin: 10px 0 20px 0;
+}
+
+.feature-text-content p {
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: var(--text-gray);
+}
+
+
+/* ------------------------------- */
+/* --- 5. Cards Section Styling --- */
+/* ------------------------------- */
+.headline-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.headline-section h1 {
+    font-size: 3em;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin: 10px 0 0 0;
+}
+
+.cards-section {
+    padding-bottom: 80px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.card {
+    padding: 30px;
+    text-align: center;
+    background-color: var(--white-bg); 
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    background-color: var(--yellow-accent);
+}
+
+.card:hover h3 {
+    color: var(--text-dark);
+}
+
+.card h3 {
+    color: var(--text-dark);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 1.25em;
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--text-gray);
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+.card-icon-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px auto;
+    width: 60px;
+    height: 60px;
+    font-size: 2.5em;
+    color: var(--accent-color); /* Apply color to the icon, but use the inner text for the emoji */
+}
+
+
+/* ---------------------------------- */
+/* --- 6. Stats Bar Section Styling --- */
+/* ---------------------------------- */
+.stats-bar {
+    margin-top: 60px;
+    background-color: var(--stats-bg);
+    padding: 50px 20px;
+    width: 100%;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 10px;
+    flex: 1;
+}
+
+.number {
+    font-size: 4.5em;
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+
+.label {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--label-text);
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+
+/* ------------------------------------- */
+/* --- 7. Portfolio Section Styling --- */
+/* ------------------------------------- */
+.portfolio-section {
+    background-color: var(--white-bg);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.portfolio-header {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.portfolio-subtitle {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.portfolio-title {
+    font-size: 2.8em;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.project-slider-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.project-card {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    flex-grow: 1;
+    min-height: 450px;
+}
+
+.project-details {
+    flex: 1;
+    background: linear-gradient(to right, var(--p-blue-start), var(--p-blue-end));
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    text-align: left;
+}
+
+.project-tag {
+    background-color: var(--stats-bg);
+    color: var(--text-dark);
+    font-size: 0.8em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+}
+
+.project-name {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+}
+
+.project-description {
+    font-size: 1em;
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 450px;
+}
+
+.project-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    color: var(--text-dark);
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.slider-arrow:hover {
+    background-color: var(--accent-color);
+    color: var(--text-color-light);
+}
+
+.left-arrow { left: 0; }
+.right-arrow { right: 0; }
+
+
+/* ------------------------------------- */
+/* --- 8. Contact Section Styling --- */
+/* ------------------------------------- */
+.contact-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: var(--primary-bg-light); 
+}
+
+.contact-title {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(to right, var(--c-start) 0%, var(--c-end) 100%);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form {
+    text-align: left;
+    color: #ffffff;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.required {
+    color: var(--c-button);
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: var(--c-input-bg);
+    color: var(--text-dark);
+    resize: vertical;
+}
+
+.name-group .name-inputs {
+    display: flex;
+    gap: 20px;
+}
+
+.name-inputs .input-wrapper {
+    flex: 1;
+}
+
+.name-inputs .input-wrapper input {
+    margin-bottom: 5px;
+}
+
+.input-label-small {
+    display: block;
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.8);
+    padding-left: 5px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--c-button);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    background-color: #d81b60; /* Darker pink */
+    transform: translateY(-2px);
+}
+
+
+/* ----------------------------- */
+/* --- 9. Footer Section CSS --- */
+/* ----------------------------- */
+.site-footer {
+    background-color: var(--header-bg);
+    color: var(--footer-text);
+    padding-top: 50px;
+}
+
+.footer-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    gap: 40px;
+}
+
+.footer-col {
+    padding: 0 10px;
+}
+
+.footer-col h2 {
+    color: var(--footer-heading);
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.quick-links {
+    flex-basis: 20%;
+}
+
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links a {
+    color: var(--footer-text);
+    display: block;
+    padding: 5px 0;
+}
+
+.quick-links a:hover {
+    color: var(--accent-color);
+    padding-left: 5px;
+}
+
+.about-us-col {
+    flex-basis: 45%;
+}
+
+.about-us-col p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.2em;
+    transition: transform 0.3s;
+}
+
+.facebook { background-color: #3b5998; }
+.instagram { background-color: #C13584; }
+.twitter { background-color: #1da1f2; }
+.youtube { background-color: #ff0000; }
+
+.social-icon:hover { 
+    transform: scale(1.1) rotate(5deg); 
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.contact-info {
+    flex-basis: 35%;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--accent-color);
+    margin-top: 4px; /* Align icon better with text */
+}
+
+.copyright-bar {
+    background-color: #1a1a1a; 
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8em;
+    color: #9e9e9e;
+    border-top: 1px solid #333;
+}
+
+
+/* --------------------------------------- */
+/* --- 10. Responsive Media Queries --- */
+/* --------------------------------------- */
+
+@media (max-width: 1024px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+        gap: 20px;
+    }
+    .main-title {
+        font-size: 3.2em;
+    }
+    .project-card {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 850px) {
+    .feature-block {
+        flex-direction: column; 
+        gap: 20px;
+    }
+    .feature-image-container {
+        max-width: 100%;
+    }
+    .feature-text-content {
+        padding: 0;
+    }
+    .project-card {
+        flex-direction: column; 
+    }
+    .project-details {
+        text-align: center;
+    }
+    .project-tag {
+        align-self: center;
+    }
+    .project-image {
+        max-height: 300px; /* Constrain image height on mobile */
+    }
+    .slider-arrow {
+        /* Position arrows within the container but outside the card, relative positioning for touch */
+        position: relative;
+        top: auto;
+        transform: none;
+        margin: 10px 5px;
+    }
+    .project-slider-container {
+        padding: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 110px; /* Adjust padding for stack header */
+    }
+    .site-header {
+        flex-direction: column;
+        padding: 10px 5%;
+        text-align: center;
+    }
+    .main-nav ul {
+        gap: 15px;
+        margin-top: 10px;
+        justify-content: center;
+    }
+    .main-title {
+        font-size: 2.5em;
+    }
+    .stats-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .number {
+        font-size: 3em;
+    }
+    .footer-content-wrapper {
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 20px;
+    }
+    .quick-links, .about-us-col, .contact-info {
+        flex-basis: auto;
+        width: 100%;
+        padding: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards-container {
+        grid-template-columns: 1fr; /* Single column for small mobiles */
+        padding: 0 10px;
+    }
+    .headline-section h1 {
+        font-size: 2em;
+    }
+    .name-group .name-inputs {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .feature-block {
+        padding: 20px;
+    }
+}
